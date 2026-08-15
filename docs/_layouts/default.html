@@ -4,69 +4,220 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-      .social-icons {
-            display: flex;
-            flex-direction: column;
-            gap: -2px;
-        }
-      .social-icons a {
-          color: #13034a;
-          text-decoration: none;
-          font-size: 14px;
-      }
-      .social-icons a:hover {
-          color: #053a73;
-      }
-    </style>
     <title>Xingcheng's Homepage</title>
 {% seo %}
-    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <![endif]-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #0f1115;
+        --bg-soft: #161a21;
+        --card: #1b2029;
+        --border: #2a313c;
+        --text: #e8eaed;
+        --muted: #9aa3af;
+        --accent: #6ea8fe;
+        --accent-2: #b794f6;
+        --accent-grad: linear-gradient(135deg, #6ea8fe 0%, #b794f6 100%);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1200px 600px at 80% -10%, rgba(110,168,254,0.12), transparent 60%),
+          radial-gradient(900px 500px at 0% 0%, rgba(183,148,246,0.10), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 28px;
+        display: flex;
+        gap: 72px;
+        align-items: flex-start;
+      }
+
+      /* Left sidebar — sticky */
+      .sidebar {
+        flex: 0 0 220px;
+        position: sticky;
+        top: 48px;
+        padding: 56px 0 32px;
+        text-align: left;
+      }
+      .avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid transparent;
+        background: var(--accent-grad) border-box;
+        padding: 3px;
+        box-shadow: 0 8px 28px rgba(110,168,254,0.22);
+        margin-bottom: 16px;
+        display: block;
+      }
+      .sidebar h1 {
+        font-family: 'Lora', Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 600;
+        margin: 0 0 16px;
+        letter-spacing: -0.3px;
+        line-height: 1.25;
+      }
+
+      /* Social — stacked, borderless, icon + label rows (no boxes, no wrap) */
+      .social {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 8px 0 0;
+        width: fit-content;
+      }
+      .social a {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+        transition: color .16s ease, transform .16s ease;
+      }
+      .social a:hover {
+        color: var(--accent);
+        transform: translateX(3px);
+      }
+      .social a i {
+        font-size: 1.05rem;
+        width: 20px;
+        text-align: center;
+        color: var(--accent-2);
+        transition: color .16s ease;
+      }
+      .social a:hover i { color: var(--accent); }
+
+      /* Right content — scrollable naturally */
+      .content {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 56px 0 64px;
+      }
+      .content p { color: var(--text); font-size: 1.02rem; }
+      .content a { color: var(--accent); text-decoration: none; }
+      .content a:hover { text-decoration: underline; }
+      .content strong { color: #fff; }
+      .content em { color: var(--accent-2); font-style: normal; font-weight: 600; }
+
+      .section-title {
+        font-family: 'Lora', Georgia, serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 44px 0 6px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-note {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0 0 22px;
+      }
+
+      .pubs { display: flex; flex-direction: column; gap: 14px; }
+      .pub {
+        display: block;
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--card);
+        text-decoration: none;
+        color: inherit;
+        transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      }
+      .pub:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+        text-decoration: none;
+      }
+      .pub-title {
+        display: block;
+        font-size: 1.04rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+        line-height: 1.45;
+      }
+      .pub:hover .pub-title { color: #fff; }
+      .pub-authors {
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .pub-authors em { color: var(--accent-2); font-style: normal; font-weight: 600; }
+
+      footer {
+        flex-basis: 100%;
+        text-align: center;
+        padding: 24px 0 48px;
+        color: var(--muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+      }
+      footer a { color: var(--muted); text-decoration: none; }
+      footer a:hover { color: var(--accent); }
+      .eastegg { margin-top: 10px; opacity: 0; font-style: italic; }
+
+      @media (max-width: 720px) {
+        .container {
+          flex-direction: column;
+          gap: 8px;
+          padding: 0 20px;
+        }
+        .sidebar {
+          position: static;
+          flex-basis: auto;
+          padding: 40px 0 8px;
+          text-align: left;
+        }
+        .content { padding: 8px 0 48px; }
+      }
+    </style>
     {% include head-custom-google-analytics.html %}
   </head>
   <body>
-    <div class="wrapper">
-      <header>
+    <div class="container">
+      <aside class="sidebar">
         {% if site.logo %}
-        <p>
-          <img src="{{site.logo | relative_url}}" alt="Logo" width="150" height="150" />
-        </p>
+        <img class="avatar" src="{{ site.logo | relative_url }}" alt="Xingcheng Yao">
         {% endif %}
-        <h1><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
-        <p>{{ site.description }}</p>
-        <div class="social-icons">
-          <p>
-            <a href="{{ site.googlescholar }}"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-          </p>
-          <p>
-            <a href="{{ site.github }}"><i class="fab fa-github"></i> GitHub</a>
-          </p>
+        <h1>{{ site.title | default: site.github.repository_name }}</h1>
+        <nav class="social">
+          <a href="{{ site.googlescholar }}" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
+          <a href="{{ site.github }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
           {% if site.twitter %}
-          <p>
-            <a href="{{ site.twitter }}"><i class="fab fa-twitter"></i> X (formerly Twitter)</a>
-          </p>
+          <a href="{{ site.twitter }}" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> X</a>
           {% endif %}
           {% if site.linkedin %}
-          <p>
-            <a href="{{ site.linkedin }}"><i class="fab fa-linkedin"></i> LinkedIn</a>
-          </p>
+          <a href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
           {% endif %}
-        </div>
-        <p class="view" style="color: transparent">{{ site.eastegg }}</p>
-      </header>
-      <section>
+        </nav>
+      </aside>
 
+      <main class="content">
       {{ content }}
+      </main>
 
-      </section>
       <footer>
-        <p><small>Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+        {% if site.eastegg %}<p class="eastegg">{{ site.eastegg }}</p>{% endif %}
       </footer>
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
   </body>
 </html>
