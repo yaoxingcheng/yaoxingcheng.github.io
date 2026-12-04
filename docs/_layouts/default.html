@@ -284,7 +284,6 @@
 
       /* ---------- publications ---------- */
       .pubs {
-        counter-reset: pub;
         display: flex;
         flex-direction: column;
         gap: 12px;
@@ -292,8 +291,7 @@
       .pub {
         position: relative;
         display: grid;
-        grid-template-columns: 2.35rem minmax(0, 1fr);
-        column-gap: 6px;
+        grid-template-columns: minmax(0, 1fr);
         align-items: start;
         padding: 20px 54px 20px 22px;
         border: 1px solid var(--rule);
@@ -302,21 +300,8 @@
         box-shadow: var(--shadow-sm);
         text-decoration: none;
         color: inherit;
-        counter-increment: pub;
         transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s ease,
                     box-shadow .22s ease, background-color .22s ease;
-      }
-      .pub::before {
-        content: counter(pub, decimal-leading-zero);
-        grid-column: 1;
-        grid-row: 1 / span 2;
-        padding-top: 6px;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        font-weight: 400;
-        letter-spacing: 0.02em;
-        color: var(--muted);
-        transition: color .22s ease;
       }
       .pub::after {
         content: "";
@@ -333,7 +318,6 @@
         transition: opacity .22s ease, transform .22s ease;
       }
       .pub-title {
-        grid-column: 2;
         display: block;
         font-size: 1.02rem;
         font-weight: 600;
@@ -344,7 +328,6 @@
         transition: color .22s ease;
       }
       .pub-authors {
-        grid-column: 2;
         display: block;
         margin-top: 7px;
         font-size: 0.875rem;
@@ -366,7 +349,6 @@
         border-color: var(--rule-strong);
         box-shadow: var(--shadow-md);
       }
-      .pub:hover::before { color: var(--accent); }
       .pub:hover::after { opacity: 1; transform: none; }
       .pub:hover .pub-title { color: var(--accent-text); }
 
@@ -434,7 +416,7 @@
       }
       @media (max-width: 520px) {
         .container { padding: 0 20px; }
-        .pub { padding: 18px 44px 18px 16px; grid-template-columns: 1.9rem minmax(0, 1fr); }
+        .pub { padding: 18px 44px 18px 16px; }
         .pub::after { right: 16px; }
         .content p { font-size: 1rem; }
         .content > p:first-child { font-size: 1.05rem; }
